@@ -216,8 +216,9 @@ $('gkc').onclick=function(){GP=null;$('mg').classList.remove('on');gm('Anulowano
 $('gkr').onclick=function(){var q=GP;GP=null;$('mg').classList.remove('on');if(!q)return;try{gapply(q.rem.d);gfin(q.rem.mod);gm('Zastąpiono dane tego urządzenia danymi z Dysku.')}catch(e){gm('Błąd: '+((e&&e.message)||e))}};
 $('gkl').onclick=async function(){var q=GP;GP=null;$('mg').classList.remove('on');if(!q)return;try{var m=Date.now();await gput(q.id,{mod:m,d:{S:S,CF:CF}});gfin(m);gm('Dane z tego urządzenia wysłano na Dysk.')}catch(e){gm('Błąd: '+((e&&e.message)||e))}};
 $('gkm').onclick=async function(){var q=GP;GP=null;$('mg').classList.remove('on');if(!q)return;try{snapPrev();gmerge(q.rem.d);cfix();save();saveC();$('nh').value=CF.norm;wdr();render();var m=Date.now();await gput(q.id,{mod:m,d:{S:S,CF:CF}});gfin(m);gm('Połączono dane z obu stron i wysłano na Dysk.')}catch(e){gm('Błąd: '+((e&&e.message)||e))}};
-var APP_BUILD='2.7.7';
+var APP_BUILD='2.7.8';
 var VER=[
+{v:'2.7.8',n:'Górny pasek z 4 kółkami',d:'01.12.2026',c:['Przycisk aktywnego konta zmieniony na kółko z samym imieniem obok kółek urlopu i godzin (kliknięcie otwiera zmianę konta)','Przycisk Kalendarz zmieniony na dopasowane kółko w tym samym rzędzie']},
 {v:'2.7.7',n:'Konta użytkowników',d:'30.11.2026',c:['Dodano konta użytkowników bez haseł w Ustawieniach (dodawanie, edycja, przełączanie i usuwanie profili)','Informacja o aktualnie zalogowanej osobie widoczna na głównej zakładce Dziś wraz z szybkim przyciskiem „Zmień”','Każde konto przechowuje własne wpisy czasu pracy, urlopy i bank godzin lokalnie na urządzeniu']},
 {v:'2.7.6',n:'Ustawienia dostępne na każdej zakładce',d:'21.11.2026',c:['Przycisk ustawień (⚙️) przeniesiony na sam dół ekranu obok numeru wersji, dzięki czemu jest dostępny z każdej zakładki (Dziś, Raport, Portal)']},
 {v:'2.7.5',n:'Kompaktowy pasek górny i poprawki iOS',d:'21.11.2026',c:['Kółka urlopu/godzin oraz rozwijany przycisk Kalendarz połączone w jeden poziomy pasek u góry ekranu','Dodany bezpieczny odstęp od Dynamic Island i paska statusu na iPhonie','Pełne tło na dole ekranu na krótszych zakładkach i stabilna pozycja dolnego menu']},
@@ -243,7 +244,7 @@ var VER=[
 {v:'1.1',n:'Własna godzina',d:'14.11.2026',c:['„Wejście / Wyjście o innej godzinie” z kalendarzem i zegarem','Edycja wpisu także z ekranu Dziś','Kontrola poprawności: nie w przyszłości, wyjście po wejściu, brak nakładania']},
 {v:'1.0',n:'Start',d:'14.11.2026',c:['Przycisk Wejście / Wyjście i wiele wejść w ciągu dnia (liczy się tylko czas w pracy)','Historia z edycją, usuwaniem i ręcznym dodawaniem wpisów','Raport miesiąca z sumą, eksport do CSV (Excel) i PDF','Kopia zapasowa do pliku JSON']}
 ];
-(function(){if($('gdc'))VER.splice(12,0,{v:'2.2',n:'Synchronizacja Google',d:'20.11.2026',c:['Opcjonalna synchronizacja danych między urządzeniami przez ukryty folder aplikacji na Dysku Google (w Opcjach, domyślnie wyłączona)']});var cur=VER[0];
+(function(){if($('gdc'))VER.splice(13,0,{v:'2.2',n:'Synchronizacja Google',d:'20.11.2026',c:['Opcjonalna synchronizacja danych między urządzeniami przez ukryty folder aplikacji na Dysku Google (w Opcjach, domyślnie wyłączona)']});var cur=VER[0];
  if($('ofa'))VER.filter(function(x){return x.v==='2.0'})[0].c.push('Tryb offline (tylko wersja na własnym serwerze): zapis apki w pamięci przeglądarki i usuwanie jednym przyciskiem');
  $('vnm').textContent='Wersja '+cur.v+' · '+cur.n;
  if($('bld'))$('bld').textContent='v'+cur.v;
@@ -620,8 +621,9 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preven
 var aEditId=null;
 function aren(){
  var c=accCur();
- if($('un'))$('un').textContent=c.name||'Domyślny';
- if($('ui')){$('ui').textContent=c.info||'';$('ui').style.display=c.info?'':'none'}
+ var fn=((c.name||'Domyślny').trim().split(/\s+/)[0])||'Domyślny';
+ if($('un')){$('un').textContent=fn;$('un').style.fontSize=fn.length>9?'10.5px':fn.length>7?'11.5px':'13px'}
+ if($('ubt'))$('ubt').title='Zalogowany: '+(c.name||'Domyślny')+' (kliknij, aby zmienić)';
  if($('alst')){
   $('alst').innerHTML=ACC.list.map(function(a){
    var act=a.id===ACC.cur;

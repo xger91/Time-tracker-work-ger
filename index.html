@@ -114,28 +114,31 @@ h2 {
 .top-bar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 8px;
   margin: 0 0 10px;
 }
 #chd {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: none;
+  display: contents;
 }
-.ci {
-  width: 68px;
-  height: 68px;
+.ci,
+.ci-btn {
+  width: clamp(66px, 19vw, 76px);
+  height: clamp(66px, 19vw, 76px);
+  flex: none;
   border-radius: 50%;
-  background: var(--ac);
-  color: var(--on);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   line-height: 1.15;
-  padding: 4px;
+  padding: 6px;
+  margin: 0;
+}
+.ci {
+  background: var(--ac);
+  color: var(--on);
 }
 .ci b {
   font-size: 18px;
@@ -144,22 +147,31 @@ h2 {
   font-size: 10px;
   opacity: 0.92;
 }
-#kb {
-  flex: 1;
-  min-width: 0;
-  height: 68px;
-  margin: 0;
-  padding: 0 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+.ci-btn {
+  gap: 2px;
   font-weight: 600;
-  font-size: 16px;
+  color: var(--fg);
   transition: transform 0.16s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
-#kb:active {
-  transform: scale(0.98);
+.ci-btn:active {
+  transform: scale(0.94);
+}
+#kb span:first-child {
+  font-size: 11px;
+  font-weight: 600;
+}
+#ka {
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0.75;
+}
+#un {
+  font-size: 13px;
+  font-weight: 700;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .cg {
   display: grid;
@@ -597,33 +609,6 @@ nav button.on {
   margin: 4px 0 10px;
 }
 
-.usr-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 14px;
-  margin-bottom: 8px;
-}
-.usr-info {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.25;
-}
-.usr-lbl {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--mut);
-  font-weight: 600;
-}
-.usr-info b {
-  font-size: 15px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 .acc-tag {
   display: inline-block;
   padding: 2px 8px;
@@ -704,12 +689,12 @@ button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
 <main>
 <div class="top-bar">
  <div id="chd"><div class="ci" id="c1"></div><div class="ci" id="c2"></div></div>
- <button class="card" id="kb" type="button" aria-expanded="false" aria-controls="kc"><span>Kalendarz</span><span id="ka">▾</span></button>
+ <button class="card ci-btn" id="kb" type="button" aria-expanded="false" aria-controls="kc"><span>Kalendarz</span><span id="ka">▾</span></button>
+ <button class="card ci-btn" id="ubt" type="button" aria-label="Zmień konto" title="Zmień konto"><b id="un">Domyślny</b></button>
 </div>
 <div class="card" id="kc" style="display:none;padding:12px;margin-bottom:10px"></div>
 <section class="v on" id="v0">
  <div class="card mut" id="install" hidden><strong>Dodaj aplikację na iPhonie</strong><br>W Safari wybierz Udostępnij → Do ekranu głównego. Jeśli zobaczysz opcję „Otwórz jako aplikację www”, włącz ją i stuknij „Dodaj”. Pierwszy raz otwórz aplikację z ikony, gdy masz internet.</div>
- <div class="card usr-bar" id="ubar"><div class="usr-info"><span class="usr-lbl">Zalogowany</span><b id="un">Domyślny</b><span class="mut" id="ui" style="font-size:12px"></span></div><button class="btn" id="ubt" type="button" style="padding:7px 12px;font-size:13px">Zmień</button></div>
  <h2>Dziś</h2>
  <div class="card"><div class="mut">Przepracowano dzisiaj</div><div class="tot" id="tt">0 h 00 min</div><div class="mut" id="st"></div><div id="ow" style="display:none;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(192,57,43,.14);border:1px solid var(--red);font-size:14px"></div></div>
  <button class="big" id="bg">Wejście</button>
