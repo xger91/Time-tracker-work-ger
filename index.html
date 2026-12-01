@@ -53,16 +53,10 @@
 * {
   box-sizing: border-box;
 }
-html {
-  min-height: 100%;
-  min-height: 100lvh;
-  background: var(--bg);
-}
 html,
 body {
   margin: 0;
   min-height: 100%;
-  min-height: 100lvh;
   background: var(--bg);
   color: var(--fg);
   font: 16px/1.4 -apple-system, system-ui, "Segoe UI", sans-serif;
@@ -74,7 +68,7 @@ body {
 main {
   max-width: 520px;
   margin: 0 auto;
-  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px calc(110px + env(safe-area-inset-bottom, 0px));
+  padding: 16px 16px 90px;
 }
 h2 {
   font-size: 15px;
@@ -100,10 +94,6 @@ h2 {
   font-weight: 700;
   color: var(--on);
   background: var(--ac);
-  transition: transform 0.18s cubic-bezier(0.3, 1.4, 0.5, 1), background 0.25s ease, box-shadow 0.25s ease, opacity 0.2s ease;
-}
-.big:active:not(:disabled) {
-  transform: scale(0.97);
 }
 .big.out {
   background: var(--red);
@@ -111,21 +101,9 @@ h2 {
 .big:disabled {
   opacity: 0.45;
 }
-.top-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 10px;
-}
-#chd {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: none;
-}
 .ci {
-  width: 68px;
-  height: 68px;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
   background: var(--ac);
   color: var(--on);
@@ -135,31 +113,13 @@ h2 {
   justify-content: center;
   text-align: center;
   line-height: 1.15;
-  padding: 4px;
 }
 .ci b {
-  font-size: 18px;
+  font-size: 24px;
 }
 .ci span {
-  font-size: 10px;
-  opacity: 0.92;
-}
-#kb {
-  flex: 1;
-  min-width: 0;
-  height: 68px;
-  margin: 0;
-  padding: 0 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-weight: 600;
-  font-size: 16px;
-  transition: transform 0.16s cubic-bezier(0.3, 1.4, 0.5, 1);
-}
-#kb:active {
-  transform: scale(0.98);
+  font-size: 11px;
+  opacity: 0.9;
 }
 .cg {
   display: grid;
@@ -236,10 +196,6 @@ input {
   background: var(--card);
   border-radius: 10px;
   padding: 10px 14px;
-  transition: transform 0.16s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.2s ease, border-color 0.2s ease, opacity 0.15s ease;
-}
-.btn:active:not(:disabled) {
-  transform: scale(0.95);
 }
 .btn.p {
   background: var(--ac);
@@ -284,33 +240,11 @@ nav button {
 nav button.on {
   color: var(--ac);
 }
-@keyframes vInR {
-  from { opacity: 0; transform: translateX(18px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-@keyframes vInL {
-  from { opacity: 0; transform: translateX(-18px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-@keyframes calFade {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
 .v {
   display: none;
-  will-change: transform, opacity;
 }
 .v.on {
   display: block;
-}
-.v.on.dir-r {
-  animation: vInR 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.v.on.dir-l {
-  animation: vInL 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-}
-#kc .cg {
-  animation: calFade 0.2s ease;
 }
 #md,
 #mc,
@@ -321,13 +255,10 @@ nav button.on {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.5);
-  display: flex;
+  display: none;
   align-items: flex-end;
   justify-content: center;
   z-index: 5;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.24s ease;
 }
 #md.on,
 #mc.on,
@@ -335,8 +266,7 @@ nav button.on {
 #mq.on,
 #mo.on,
 #mg.on {
-  opacity: 1;
-  pointer-events: auto;
+  display: flex;
 }
 #md .card,
 #mc .card,
@@ -349,16 +279,6 @@ nav button.on {
   border-radius: 20px 20px 0 0;
   margin: 0;
   padding: 18px 18px 28px;
-  transform: translateY(36px);
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-}
-#md.on .card,
-#mc.on .card,
-#mx.on .card,
-#mq.on .card,
-#mo.on .card,
-#mg.on .card {
-  transform: translateY(0);
 }
 .gap {
   display: flex;
@@ -400,17 +320,16 @@ body {
 body::before {
   content: "";
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  min-height: 100lvh;
+  inset: 0;
   z-index: -1;
   background:
     radial-gradient(60% 40% at 12% 8%, var(--b1), transparent 65%),
     radial-gradient(50% 40% at 92% 22%, var(--b2), transparent 65%),
     radial-gradient(60% 50% at 70% 96%, var(--b3), transparent 65%),
     var(--bg);
+}
+main {
+  padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
 }
 .card {
   background: var(--card);
@@ -488,30 +407,6 @@ input[type="text"] {
   box-shadow:
     0 6px 16px rgba(0, 0, 0, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  transition: transform 0.16s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.2s ease;
-}
-#dx:active:not(:disabled) {
-  transform: scale(0.91);
-}
-.row[data-id] {
-  transition: transform 0.15s ease, opacity 0.15s ease;
-}
-.row[data-id]:active {
-  transform: scale(0.985);
-  opacity: 0.76;
-}
-#ka {
-  display: inline-block;
-  transition: transform 0.28s cubic-bezier(0.3, 1.2, 0.4, 1);
-}
-#kb[aria-expanded="true"] #ka {
-  transform: rotate(180deg);
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
 }
 nav {
   left: 12px;
@@ -597,14 +492,9 @@ nav button.on {
   margin: 4px 0 10px;
 }
 
-.ftr {
-  margin: 14px 4px 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-}
 #bld {
+  margin: 14px 4px 0;
+  text-align: right;
   font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.02em;
@@ -612,65 +502,13 @@ nav button.on {
   opacity: 0.55;
   user-select: none;
 }
-#gb {
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  line-height: 1;
-  opacity: 0.78;
-}
-.sec-btn {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 18px 20px;
-  text-align: left;
-  transition: transform 0.15s ease;
-}
-.sec-btn:active {
-  transform: scale(0.99);
-}
-.sec-hd {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.sec-t {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--fg);
-}
-.sec-s {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ac);
-}
-.sec-ar {
-  flex: none;
-  font-size: 18px;
-  color: var(--mut);
-  transition: transform 0.28s cubic-bezier(0.3, 1.2, 0.4, 1);
-}
-.sec-btn[aria-expanded="true"] .sec-ar {
-  transform: rotate(180deg);
-}
 button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
 </style>
 </head>
 <body>
 <main>
-<div class="top-bar">
- <div id="chd"><div class="ci" id="c1"></div><div class="ci" id="c2"></div></div>
- <button class="card" id="kb" type="button" aria-expanded="false" aria-controls="kc"><span>Kalendarz</span><span id="ka">▾</span></button>
-</div>
-<div class="card" id="kc" style="display:none;padding:12px;margin-bottom:10px"></div>
+<div id="chd" style="display:flex;justify-content:center;gap:16px;margin:4px 0 6px"><div class="ci" id="c1"></div><div class="ci" id="c2"></div></div>
+<div class="card" style="padding:0;margin-bottom:10px"><button id="kb" style="width:100%;display:flex;justify-content:space-between;background:none;border:0;padding:12px 14px;font-weight:600"><span>Kalendarz</span><span id="ka">▾</span></button><div id="kc" style="display:none;padding:0 12px 12px"></div></div>
 <section class="v on" id="v0">
  <div class="card mut" id="install" hidden><strong>Dodaj aplikację na iPhonie</strong><br>W Safari wybierz Udostępnij → Do ekranu głównego. Jeśli zobaczysz opcję „Otwórz jako aplikację www”, włącz ją i stuknij „Dodaj”. Pierwszy raz otwórz aplikację z ikony, gdy masz internet.</div>
  <h2>Dziś</h2>
@@ -684,7 +522,7 @@ button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
  <h2>Dzisiejsze wpisy</h2><div class="card" id="tl"></div>
 </section>
 <section class="v" id="v2">
- <h2>Raport miesiąca</h2>
+ <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:22px 0 8px">Raport miesiąca</h2><button class="btn" id="gb" aria-label="Opcje" title="Opcje" style="width:40px;height:40px;padding:0;font-size:20px;line-height:1">⚙️</button></div>
  <div class="gap" style="margin-bottom:8px"><button class="btn p" id="rmM">Miesiąc</button><button class="btn" id="rmW">Tydzień</button></div>
  <input type="month" id="m2"><input type="date" id="w2" style="display:none">
  <div class="card"><div class="mut">Przepracowano w okresie</div><div class="tot" id="mt"></div><div class="mut" id="md2"></div></div>
@@ -699,27 +537,23 @@ button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
  <div id="hl" style="margin-top:12px"></div>
 </section>
 <section class="v" id="v3">
- <button type="button" class="card sec-btn" id="pvb" aria-expanded="false" aria-controls="pvc" style="margin-top:6px"><span class="sec-hd"><span class="sec-t">Urlop</span><span class="sec-s" id="pvs"></span></span><span class="sec-ar" aria-hidden="true">▾</span></button>
- <div id="pvc" style="display:none;margin-bottom:14px">
-  <div class="gap" style="align-items:center;margin:4px 0 8px"><button class="btn" id="yp">‹</button><b id="yl"></b><button class="btn" id="yn">›</button></div>
-  <div class="card"><label class="mut">Dni urlopu przysługujące na rok</label><input type="number" id="al" min="0" max="366" step="1" inputmode="numeric"><div class="tot" id="rem"></div><div class="mut" id="usd"></div></div>
-  <h2>Dodaj urlop</h2>
-  <div class="card"><label class="mut">Od</label><input type="date" id="vf"><label class="mut">Do (puste = jeden dzień)</label><input type="date" id="vt"><button class="btn p" id="va">Dodaj urlop</button><p class="mut" id="vm"></p></div>
-  <h2>Dzień świąteczny (blokuje wejście)</h2>
-  <div class="card"><input type="date" id="hd"><button class="btn p" id="ha">Dodaj święto</button></div>
-  <h2>Urlopy w roku</h2><div class="card" id="vl"></div>
-  <h2>Święta w roku</h2><div class="card" id="hl2"></div>
- </div>
- <button type="button" class="card sec-btn" id="pbb" aria-expanded="false" aria-controls="pbc" style="margin-top:12px"><span class="sec-hd"><span class="sec-t">Bank godzin</span><span class="sec-s" id="pbs"></span></span><span class="sec-ar" aria-hidden="true">▾</span></button>
- <div id="pbc" style="display:none;margin-bottom:10px">
-  <div class="card" style="margin-top:4px"><div class="mut">Saldo banku godzin</div><div class="tot" id="bb"></div><div class="mut" id="bd"></div></div>
-  <h2>Odbiór godzin</h2>
-  <div class="card"><label class="mut">Dzień</label><input type="date" id="od"><label class="mut">Od godziny</label><input type="time" id="of"><label class="mut">Do godziny</label><input type="time" id="ot"><button class="btn p" id="oa">Dodaj odbiór</button><p class="mut" id="om"></p></div>
-  <div class="card"><label class="mut">Saldo początkowe (godziny, może być ujemne)</label><input type="number" id="op" step="0.25" inputmode="decimal"></div>
-  <h2>Odebrane godziny</h2><div class="card" id="ol"></div>
- </div>
+ <h2>Urlop</h2>
+ <div class="gap" style="align-items:center;margin-bottom:8px"><button class="btn" id="yp">‹</button><b id="yl"></b><button class="btn" id="yn">›</button></div>
+ <div class="card"><label class="mut">Dni urlopu przysługujące na rok</label><input type="number" id="al" min="0" max="366" step="1" inputmode="numeric"><div class="tot" id="rem"></div><div class="mut" id="usd"></div></div>
+ <h2>Dodaj urlop</h2>
+ <div class="card"><label class="mut">Od</label><input type="date" id="vf"><label class="mut">Do (puste = jeden dzień)</label><input type="date" id="vt"><button class="btn p" id="va">Dodaj urlop</button><p class="mut" id="vm"></p></div>
+ <h2>Dzień świąteczny (blokuje wejście)</h2>
+ <div class="card"><input type="date" id="hd"><button class="btn p" id="ha">Dodaj święto</button></div>
+ <h2>Urlopy w roku</h2><div class="card" id="vl"></div>
+ <h2>Święta w roku</h2><div class="card" id="hl2"></div>
+ <h2 style="margin-top:34px">Bank godzin</h2>
+ <div class="card"><div class="mut">Saldo banku godzin</div><div class="tot" id="bb"></div><div class="mut" id="bd"></div></div>
+ <h2>Odbiór godzin</h2>
+ <div class="card"><label class="mut">Dzień</label><input type="date" id="od"><label class="mut">Od godziny</label><input type="time" id="of"><label class="mut">Do godziny</label><input type="time" id="ot"><button class="btn p" id="oa">Dodaj odbiór</button><p class="mut" id="om"></p></div>
+ <div class="card"><label class="mut">Saldo początkowe (godziny, może być ujemne)</label><input type="number" id="op" step="0.25" inputmode="decimal"></div>
+ <h2>Odebrane godziny</h2><div class="card" id="ol"></div>
 </section>
-<div class="ftr"><span id="bld" aria-label="Wersja kompilacji"></span><button class="btn" id="gb" type="button" aria-label="Opcje" title="Opcje">⚙️</button></div>
+<div id="bld" aria-label="Wersja kompilacji"></div>
 </main>
 <nav><div id="nv"></div><button class="on" data-t="0">Dziś</button><button data-t="1">Raport</button><button data-t="2">Portal</button></nav>
 <div id="mo"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">Opcje</b><button class="btn" id="go">Zamknij</button></div>
